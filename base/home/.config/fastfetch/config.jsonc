@@ -8,7 +8,10 @@
   },
   "logo": {
     "type": "auto",
-    "source": "~/.config/fastfetch/logo/*",
+    "source": "~/.config/fastfetch/logo.txt",
+    "color": {
+      "1": "#d97757"
+    },
     "height": 5,
     "preserveAspectRatio": true,
     "padding": {

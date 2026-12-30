@@ -87,11 +87,11 @@ function Install-Configs {
     $configs = Join-Path $Repo 'base\home\.config'
     $target = Join-Path $HOME '.config'
     Copy-Config "$configs\micro" "$target\micro"
-    Copy-Config "$configs\fastfetch\logo" "$target\fastfetch\logo"
     # the "Age" line runs a Linux command, so leave it out
     $fastfetch = [IO.File]::ReadAllText("$configs\fastfetch\config.jsonc") | ConvertFrom-Json
     $fastfetch.modules = @($fastfetch.modules | Where-Object { $_.type -ne 'command' })
     Save-Text "$target\fastfetch\config.jsonc" ($fastfetch | ConvertTo-Json -Depth 10)
+    Copy-Item "$configs\fastfetch\logo.txt" "$target\fastfetch"
 }
 
 function Install-Vesktop {
