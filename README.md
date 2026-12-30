@@ -20,7 +20,7 @@ bash ~/dotfiles/base/install.sh
 
 When Serpantinum finishes, choose **exit**, not reboot, or the last line won't run. If you did reboot, run just that line. Replaced configs are saved to `~/home-backup-<date>`.
 
-Extra apps (Vesktop, Zen Browser, Steam, Spotify):
+Extra apps (Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Sober, Upscayl, TONE3000):
 
 ```sh
 bash ~/dotfiles/optional/install.sh
@@ -28,7 +28,7 @@ bash ~/dotfiles/optional/install.sh
 
 ## Commands
 
-- `update`: update the system, AUR and flatpak apps
+- `update`: update the system, Pacman, Paru, Flatpak
 - `files`: open the file manager in the current folder
 - `pacman`: runs with `sudo` automatically
 

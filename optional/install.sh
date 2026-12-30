@@ -6,7 +6,6 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh" || exit 1
 
 HOME_FILES="$REPO/optional/home"
 THEMES=".config/serpantinum/matugen/apps"    # app themes for Serpantinum
-MY_APPS="$REPO/optional/my-apps.sh"
 MILLENNIUM_THEME_ID="ipYjqODds05KMcvh7QJn"
 
 launch() { setsid -f "$@" </dev/null >/dev/null 2>&1; }
@@ -57,7 +56,31 @@ spotify_spicetify() {
 
 amd_gpu()  { from_repos rocm-smi-lib; }
 monitors() { copy_configs "$HOME_FILES" .config/hypr/config/monitors.lua; }
-my_apps()  { bash "$MY_APPS"; }
+
+from_flathub() {
+    from_repos flatpak &&
+        sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo &&
+        sudo flatpak install -y --noninteractive flathub "$@"
+}
+
+obsidian()       { from_repos obsidian; }
+blender()        { from_repos blender; }
+claude_desktop() { install_paru && from_aur claude-desktop; }
+sober()          { from_flathub org.vinegarhq.Sober; }
+upscayl()        { from_flathub org.upscayl.Upscayl; }
+
+# Latest official release; the subshell makes sure the temp folder is removed
+tone3000() (
+    url=$(curl -fsSL https://api.github.com/repos/tone-3000/tone3000-plugin/releases/latest |
+        grep -o 'https://[^"]*linux-x64\.tar\.gz' | head -n1)
+    [[ -n $url ]] || { fail "TONE3000 download not found."; exit; }
+    tmp=$(mktemp -d) || exit
+    trap 'rm -rf "$tmp"' EXIT
+    curl -fL "$url" -o "$tmp/tone3000.tar.gz" && tar -xzf "$tmp/tone3000.tar.gz" -C "$tmp" || exit
+    installer=$(find "$tmp" -name install.sh -print -quit)
+    [[ -n $installer ]] || { fail "TONE3000 installer not found in the download."; exit; }
+    cd "$(dirname "$installer")" && AUTO_INSTALL_DEPS=1 bash ./install.sh
+)
 
 STEPS=(
     "Vesktop|vesktop|off"
@@ -65,10 +88,15 @@ STEPS=(
     "Steam & Millennium|steam_millennium|off"
     "Spotify & Spicetify|spotify_spicetify|off"
     "AMD GPU stats in btop|amd_gpu|off"
-    "My monitor layout (DP-2 + iPad)|monitors|off"
+    "Obsidian|obsidian|off"
+    "Blender|blender|off"
+    "Claude Desktop|claude_desktop|off"
+    "Sober|sober|off"
+    "Upscayl|upscayl|off"
+    "TONE3000|tone3000|off"
+    "My monitor layout (DP-2)|monitors|off"
 )
-[[ ! -f $MY_APPS ]] || STEPS+=("My apps|my_apps|off")
 
 start
-note "Apps: turn on their theming in Serpantinum settings afterwards."
+note "Vesktop, Steam and Spotify: turn on their theming in Serpantinum settings afterwards."
 run_menu
