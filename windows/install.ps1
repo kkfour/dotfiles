@@ -10,6 +10,7 @@ $ProgressPreference = 'SilentlyContinue'    # its progress bar makes downloads v
 
 $RepoZip = 'https://github.com/kkfour/dotfiles/archive/refs/heads/main.zip'
 $FontUrl = 'https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.5.1/patched-fonts/Iosevka'
+$GoogleFonts = 'https://raw.githubusercontent.com/google/fonts/main/ofl'
 $MillenniumUrl = 'https://github.com/SteamClientHomebrew/Installer/releases/latest/download/MillenniumInstaller-Windows.exe'
 $MillenniumTheme = 'ipYjqODds05KMcvh7QJn'
 $Temp = Join-Path ([IO.Path]::GetTempPath()) "dotfiles-$PID"
@@ -49,6 +50,20 @@ function Copy-Config([string]$from, [string]$to) {
     New-Item -ItemType Directory -Force $to | Out-Null
     Copy-Item (Join-Path $from '*') $to -Recurse -Force
 }
+# Add-Font <name> <url>: install a .ttf for this user only
+function Add-Font([string]$name, [string]$url) {
+    $dir = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
+    $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    if (-not (Test-Path $key)) { New-Item -Force $key | Out-Null }
+    $file = Join-Path $dir "$name.ttf"
+    if (-not (Test-Path $file)) {
+        Write-Host "  Font: $name"
+        Invoke-WebRequest $url -OutFile "$Temp\$name.ttf" -UseBasicParsing
+        Move-Item "$Temp\$name.ttf" $file
+    }
+    Set-ItemProperty $key "$name (TrueType)" $file
+}
 # Write-Theme <template> <file>: fill a Serpantinum template with $Colors
 function Write-Theme([string]$template, [string]$path) {
     $text = [IO.File]::ReadAllText($template)
@@ -62,19 +77,8 @@ function Write-Theme([string]$template, [string]$path) {
 
 # --- Steps ------------------------------------------------------------------
 function Install-Font {
-    $dir = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
-    $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
-    New-Item -ItemType Directory -Force $dir | Out-Null
-    if (-not (Test-Path $key)) { New-Item -Force $key | Out-Null }
     foreach ($style in 'Regular', 'Bold', 'Italic', 'BoldItalic') {
-        $name = "IosevkaNerdFont-$style"
-        $file = Join-Path $dir "$name.ttf"
-        if (-not (Test-Path $file)) {
-            Write-Host "  $name"
-            Invoke-WebRequest "$FontUrl/$name.ttf" -OutFile "$Temp\$name.ttf" -UseBasicParsing
-            Move-Item "$Temp\$name.ttf" $file
-        }
-        Set-ItemProperty $key "$name (TrueType)" $file
+        Add-Font "IosevkaNerdFont-$style" "$FontUrl/IosevkaNerdFont-$style.ttf"
     }
     Write-Host '  To use it: Windows Terminal > Settings > Defaults > Appearance > Font face.'
 }
@@ -93,6 +97,10 @@ function Install-Configs {
 function Install-Vesktop {
     Install-App 'Vencord.Vesktop'
     Write-Theme "$Themes\vesktop\system24.theme.css" "$env:APPDATA\vesktop\themes\system24.theme.css"
+    # the font system24 uses
+    foreach ($style in 'Light', 'LightItalic', 'Regular', 'Italic', 'Medium', 'MediumItalic') {
+        Add-Font "DMMono-$style" "$GoogleFonts/dmmono/DMMono-$style.ttf"
+    }
     Write-Host '  Turn the theme on in Vesktop > Settings > Vencord > Themes.'
 }
 
@@ -127,6 +135,9 @@ function Install-Spotify {
     Copy-Config "$source\Themes" "$target\Themes"
     Copy-Config "$source\Extensions" "$target\Extensions"
     Write-Theme "$Themes\spicetify\color.ini" "$target\Themes\text\color.ini"
+    # the font the text theme uses; one file holds every weight
+    Add-Font 'JetBrainsMono' "$GoogleFonts/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
+    Add-Font 'JetBrainsMono-Italic' "$GoogleFonts/jetbrainsmono/JetBrainsMono-Italic%5Bwght%5D.ttf"
     spicetify config current_theme text color_scheme matugen extensions flatBackgrounds.js
     if ($LASTEXITCODE -ne 0) { throw 'Spicetify could not be set up' }
     spicetify backup apply -n
