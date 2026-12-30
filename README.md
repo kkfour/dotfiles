@@ -12,10 +12,11 @@ My Hyprland desktop on Arch / CachyOS, built on [Serpantinum](https://github.com
 ## Install
 
 ```sh
+curl -fsSL https://install.serpantinum.dev | bash &&
 curl -fsSL https://raw.githubusercontent.com/kkfour/dotfiles/main/install.sh | bash
 ```
 
-When Serpantinum finishes, choose **exit**, not reboot, or the setup stops there. If you did reboot, run the command again: it's safe to repeat, and skips Serpantinum once it's installed. Replaced configs are saved to `~/home-backup-<date>`.
+The first line installs Serpantinum, the second my dotfiles. When Serpantinum finishes, choose **exit**, not reboot, or the second line won't run. If you did reboot, run just that line. It's also how you update later, and is safe to repeat. Replaced configs are saved to `~/home-backup-<date>`.
 
 Extra apps (Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Sober, Upscayl, TONE3000):
 
