@@ -1,0 +1,19 @@
+{
+  "name": "Millennium",
+  "category": "apps",
+  "icon": "󰓓",
+  "detect": {
+    "bin": [
+      "steam"
+    ],
+    "flatpak": [
+      "com.valvesoftware.Steam"
+    ]
+  },
+  "templates": [
+    {
+      "input": "matugen.css",
+      "output": "$HOME/.steam/steam/millennium/themes/Material-Theme/css/main/colors/matugen.css"
+    }
+  ]
+}

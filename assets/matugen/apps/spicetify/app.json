@@ -1,0 +1,17 @@
+{
+  "name": "Spicetify",
+  "category": "apps",
+  "icon": "󰓇",
+  "hint": "restart",
+  "detect": {
+    "bin": [
+      "spicetify"
+    ]
+  },
+  "templates": [
+    {
+      "input": "color.ini",
+      "output": "$HOME/.config/spicetify/Themes/text/color.ini"
+    }
+  ]
+}

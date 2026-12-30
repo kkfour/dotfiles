@@ -1,0 +1,19 @@
+{
+  "name": "Vesktop",
+  "category": "apps",
+  "icon": "󰙯",
+  "detect": {
+    "bin": [
+      "vesktop"
+    ],
+    "flatpak": [
+      "dev.vencord.Vesktop"
+    ]
+  },
+  "templates": [
+    {
+      "input": "system24.theme.css",
+      "output": "$HOME/.config/vesktop/themes/system24.theme.css"
+    }
+  ]
+}
