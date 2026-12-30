@@ -4,10 +4,11 @@
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # --- Looks ------------------------------------------------------------------
-# white menu text instead of gum's pink and purple
-export GUM_CHOOSE_HEADER_FOREGROUND=15 GUM_CHOOSE_CURSOR_FOREGROUND=15 \
-    GUM_CHOOSE_ITEM_FOREGROUND=15 GUM_CHOOSE_SELECTED_FOREGROUND=15 \
-    GUM_CONFIRM_PROMPT_FOREGROUND=15
+# menu: white labels, with the arrow and ticks in the logo's colour (2)
+export GUM_CHOOSE_CURSOR_FOREGROUND=2 GUM_CHOOSE_SELECTED_FOREGROUND=2 \
+    GUM_CHOOSE_ITEM_FOREGROUND=15 \
+    GUM_CHOOSE_SELECTED_PREFIX=$'✓ \e[97m' GUM_CHOOSE_CURSOR_PREFIX=$'• \e[97m' \
+    GUM_CONFIRM_PROMPT_FOREGROUND=15 GUM_CONFIRM_SELECTED_BACKGROUND=2 GUM_CONFIRM_SELECTED_FOREGROUND=0
 heading() { gum style --bold --foreground 2 "==> $*"; }
 note()    { gum style --foreground 8 "$*"; }
 fail()    { gum style --foreground 1 "$*" >&2; return 1; }
@@ -83,7 +84,7 @@ run_menu() {
         [[ $state != on ]] || selected+="${selected:+,}$label"
     done
 
-    mapfile -t chosen < <(gum choose --no-limit --header "Select what to install (space to toggle)" \
+    mapfile -t chosen < <(gum choose --no-limit --header "" \
         --selected "$selected" "${labels[@]}")
     [[ -n ${chosen[*]} ]] || { echo "Nothing selected."; exit 0; }
     printf '  · %s\n' "${chosen[@]}"
