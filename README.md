@@ -1,5 +1,12 @@
 # dotfiles
 
+```text
+      ^
+  c •  •)
+   /   |
+~(ˍ,J J
+```
+
 My Hyprland desktop on Arch / CachyOS, built on [Serpantinum](https://github.com/ilyamiro/serpantinum).
 
 ## Install
