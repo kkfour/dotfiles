@@ -25,6 +25,12 @@ Extra apps (Vesktop, Zen Browser, Steam, Spotify):
 bash ~/dotfiles/optional/install.sh
 ```
 
+## Commands
+
+- `update`: update the system, AUR and flatpak apps
+- `files`: open the file manager in the current folder
+- `pacman`: runs with `sudo` automatically
+
 ## Credits
 
 [Serpantinum](https://github.com/ilyamiro/serpantinum) · [system24](https://github.com/refact0r/system24) · [Spicetify](https://github.com/spicetify) · [Millennium](https://github.com/SteamClientHomebrew/Millennium)
