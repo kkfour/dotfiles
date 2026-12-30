@@ -12,7 +12,9 @@ My Hyprland desktop on Arch / CachyOS, built on [Serpantinum](https://github.com
 ## Install
 
 ```sh
-sudo pacman -Syu --needed git && git clone https://github.com/kkfour/dotfiles ~/dotfiles && bash ~/dotfiles/base/install.sh
+sudo pacman -Syu --needed git &&
+git clone https://github.com/kkfour/dotfiles ~/dotfiles &&
+bash ~/dotfiles/base/install.sh
 ```
 
 When Serpantinum finishes, choose **exit**, not reboot, or the configs won't be copied. Replaced configs are saved to `~/home-backup-<date>`.
