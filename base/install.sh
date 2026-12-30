@@ -8,7 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh" || exit 1
 PACKAGES=(
     hyprland xdg-desktop-portal-hyprland qt6-wayland dconf
     kitty fish fastfetch btop micro
-    flatpak
+    flatpak ttf-iosevka-nerd
 )
 
 packages() { from_repos "${PACKAGES[@]}" && install_paru; }

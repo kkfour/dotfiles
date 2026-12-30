@@ -1,8 +1,5 @@
 set -g fish_greeting
-
-if status is-interactive
-    fastfetch
-end
+fastfetch
 
 function pacman
     sudo pacman $argv
@@ -14,13 +11,7 @@ function files
 end
 
 function update
-    # paru updates the normal packages too
-    if type -q paru
-        paru -Syu --noconfirm
-    else
-        sudo pacman -Syu --noconfirm
-    end
-    if type -q flatpak
-        flatpak update -y
-    end
+    sudo pacman -Syu --noconfirm
+    paru -Syu --noconfirm
+    flatpak update -y
 end
