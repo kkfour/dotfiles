@@ -14,10 +14,11 @@ My Hyprland desktop on Arch / CachyOS, built on [Serpantinum](https://github.com
 ```sh
 sudo pacman -Syu --needed git &&
 git clone https://github.com/kkfour/dotfiles ~/dotfiles &&
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/ilyamiro/serpantinum/master/install/install.sh)" &&
 bash ~/dotfiles/base/install.sh
 ```
 
-When Serpantinum finishes, choose **exit**, not reboot, or the configs won't be copied. Replaced configs are saved to `~/home-backup-<date>`.
+When Serpantinum finishes, choose **exit**, not reboot, or the last line won't run. If you did reboot, run just that line. Replaced configs are saved to `~/home-backup-<date>`.
 
 Extra apps (Vesktop, Zen Browser, Steam, Spotify):
 
