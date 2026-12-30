@@ -12,17 +12,10 @@ My Hyprland desktop on Arch / CachyOS, built on [Serpantinum](https://github.com
 ## Install
 
 ```sh
-bash -c '
-sudo pacman -Syu --needed git &&
-if [ -d ~/dotfiles ]; then git -C ~/dotfiles pull --ff-only
-else git clone https://github.com/kkfour/dotfiles ~/dotfiles; fi &&
-if [ ! -f ~/.local/state/serpantinum/version ]; then
-    curl -fsSL https://install.serpantinum.dev | bash; fi &&
-bash ~/dotfiles/base/install.sh
-'
+curl -fsSL https://raw.githubusercontent.com/kkfour/dotfiles/main/install.sh | bash
 ```
 
-When Serpantinum finishes, choose **exit**, not reboot, or the last line won't run. If you did reboot, run the command again: it's safe to repeat, and skips Serpantinum once it's installed. Replaced configs are saved to `~/home-backup-<date>`.
+When Serpantinum finishes, choose **exit**, not reboot, or the setup stops there. If you did reboot, run the command again: it's safe to repeat, and skips Serpantinum once it's installed. Replaced configs are saved to `~/home-backup-<date>`.
 
 Extra apps (Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Sober, Upscayl, TONE3000):
 
