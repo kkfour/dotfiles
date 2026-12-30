@@ -84,7 +84,7 @@ run_menu() {
         [[ $state != on ]] || selected+="${selected:+,}$label"
     done
 
-    mapfile -t chosen < <(gum choose --no-limit --header "" \
+    mapfile -t chosen < <(gum choose --no-limit --header "" --height "${#labels[@]}" \
         --selected "$selected" "${labels[@]}")
     [[ -n ${chosen[*]} ]] || { echo "Nothing selected."; exit 0; }
     printf '  · %s\n' "${chosen[@]}"
