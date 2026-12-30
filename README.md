@@ -16,12 +16,20 @@ curl -fsSL https://install.serpantinum.dev | bash &&
 curl -fsSL https://raw.githubusercontent.com/kkfour/dotfiles/main/install.sh | bash
 ```
 
-The first line installs Serpantinum, the second my dotfiles. When Serpantinum finishes, choose **exit**, not reboot, or the second line won't run. If you did reboot, run just that line. It's also how you update later, and is safe to repeat. Replaced configs are saved to `~/home-backup-<date>`.
+The first line installs Serpantinum, the second my dotfiles. When Serpantinum finishes, choose **exit**, not reboot, or the second line won't run. If you did reboot, run just that line. It's also how you update later, and is safe to repeat. Configs that differ are replaced without a backup.
 
 Extra apps (Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Sober, Upscayl, TONE3000):
 
 ```sh
 bash ~/dotfiles/optional/install.sh
+```
+
+## Windows
+
+The apps, themes and configs that also work on Windows 10/11. Run in a normal PowerShell window, not as administrator:
+
+```powershell
+irm https://raw.githubusercontent.com/kkfour/dotfiles/main/windows/install.ps1 | iex
 ```
 
 ## Commands

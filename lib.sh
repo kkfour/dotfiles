@@ -34,7 +34,7 @@ install_paru() {
 
 # --- Configs ----------------------------------------------------------------
 # copy_configs <folder> [path]...: copy a saved home folder, or just some paths
-# in it, over $HOME. Files that would change are backed up first.
+# in it, over $HOME. Replaces files that differ, without a backup.
 copy_configs() {
     local src=$1 list f; shift
     (( $# )) || set -- .
@@ -42,14 +42,9 @@ copy_configs() {
     if ! (cd "$src" && find "$@" ! -type d -print0) >"$list"; then
         rm -f "$list"; fail "Configs not found in $src"; return
     fi
-    BACKUP=${BACKUP:-$HOME/home-backup-$(date +%F_%H-%M-%S)}
     while IFS= read -r -d '' f; do
         f=${f#./}
         cmp -s "$src/$f" "$HOME/$f" && continue
-        if [[ -e $HOME/$f || -L $HOME/$f ]]; then
-            mkdir -p "$BACKUP" && (cd "$HOME" && cp -a --parents "$f" "$BACKUP/") ||
-                { rm -f "$list"; fail "Backup failed, not replacing ~/$f"; return; }
-        fi
         mkdir -p "$(dirname "$HOME/$f")" && cp --remove-destination "$src/$f" "$HOME/$f" ||
             { rm -f "$list"; fail "Could not copy ~/$f"; return; }
     done <"$list"
@@ -102,7 +97,6 @@ run_menu() {
     echo
     printf '%s\n' "${results[@]}"
     echo "Finished in $(( (SECONDS - began) / 60 ))m $(( (SECONDS - began) % 60 ))s."
-    [[ ! -d ${BACKUP:-} ]] || echo "Your old configs are in $BACKUP"
     [[ ${results[*]} != *✗* ]] || echo "Some steps failed; scroll up for their output."
     if gum confirm "Reboot now?"; then systemctl reboot; fi
 }
