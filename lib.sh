@@ -4,6 +4,10 @@
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # --- Looks ------------------------------------------------------------------
+# white menu text instead of gum's pink and purple
+export GUM_CHOOSE_HEADER_FOREGROUND=15 GUM_CHOOSE_CURSOR_FOREGROUND=15 \
+    GUM_CHOOSE_ITEM_FOREGROUND=15 GUM_CHOOSE_SELECTED_FOREGROUND=15 \
+    GUM_CONFIRM_PROMPT_FOREGROUND=15
 heading() { gum style --bold --foreground 2 "==> $*"; }
 note()    { gum style --foreground 8 "$*"; }
 fail()    { gum style --foreground 1 "$*" >&2; return 1; }
