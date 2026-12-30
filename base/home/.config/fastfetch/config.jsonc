@@ -7,17 +7,14 @@
     "separator": " "
   },
   "logo": {
-    "type": "auto",
-    "source": "~/.config/fastfetch/logo.txt",
-    "color": {
-      "1": "#d97757"
-    },
-    "height": 5,
+    "type": "kitty",
+    "source": "~/.config/fastfetch/logo/*",
+    "height": 6,
     "preserveAspectRatio": true,
     "padding": {
-      "top": 1,
+      "top": 0,
       "left": 0,
-      "right": 1
+      "right": 2
     }
   },
   "modules": [

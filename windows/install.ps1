@@ -90,8 +90,9 @@ function Install-Configs {
     # the "Age" line runs a Linux command, so leave it out
     $fastfetch = [IO.File]::ReadAllText("$configs\fastfetch\config.jsonc") | ConvertFrom-Json
     $fastfetch.modules = @($fastfetch.modules | Where-Object { $_.type -ne 'command' })
+    # the picture only shows in kitty, so use the normal Windows logo
+    $fastfetch.PSObject.Properties.Remove('logo')
     Save-Text "$target\fastfetch\config.jsonc" ($fastfetch | ConvertTo-Json -Depth 10)
-    Copy-Item "$configs\fastfetch\logo.txt" "$target\fastfetch"
 }
 
 function Install-Vesktop {
