@@ -9,6 +9,7 @@ PACKAGES=(
     hyprland xdg-desktop-portal-hyprland qt6-wayland dconf
     kitty fish fastfetch btop micro
     flatpak ttf-iosevka-nerd
+    noto-fonts    # for the ૮ in the fastfetch cats
 )
 
 packages() { from_repos "${PACKAGES[@]}" && install_paru; }
