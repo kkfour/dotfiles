@@ -5,14 +5,21 @@ set -u
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh" || exit 1
 
 HOME_FILES="$REPO/optional/home"
-THEMES=".config/serpantinum/matugen/apps"    # app themes for Serpantinum
 MILLENNIUM_THEME_ID="ipYjqODds05KMcvh7QJn"
 
 launch() { setsid -f "$@" </dev/null >/dev/null 2>&1; }
 quit()   { local p; for p in "$@"; do pkill -x "$p"; done; sleep 3; }
 
+# Serpantinum only loads new app themes from its own folder, and every update
+# replaces that, so they have to be copied again afterwards
+theme_app() {
+    local apps="$HOME/.local/share/serpantinum/current/src/assets/matugen/apps"
+    [[ -d $apps ]] || { fail "Serpantinum's app folder not found: $apps"; return; }
+    cp -r "$REPO/assets/serpantinum-apps/$1" "$apps/"
+}
+
 vesktop() {
-    install_paru && from_aur vesktop-bin && copy_configs "$HOME_FILES" "$THEMES/vesktop"
+    install_paru && from_aur vesktop-bin && theme_app vesktop
 }
 
 zen_browser() {
@@ -31,7 +38,7 @@ steam_millennium() {
     ask "Log in to Steam in the window that just opened."
     quit steam steamwebhelper
 
-    install_paru && from_aur millennium-bin && copy_configs "$HOME_FILES" "$THEMES/millennium" || return
+    install_paru && from_aur millennium-bin && theme_app millennium || return
     launch steam
     ask "Install the Millennium theme:" \
         "1. Steam menu > Millennium > Themes > Install a theme" \
@@ -47,7 +54,7 @@ spotify_spicetify() {
     ask "Log in to Spotify in the window that just opened."
     quit spotify
 
-    copy_configs "$HOME_FILES" .config/spicetify "$THEMES/spicetify" || return
+    copy_configs "$HOME_FILES" .config/spicetify && theme_app spicetify || return
     # Spicetify patches Spotify in place
     sudo chmod a+wr /opt/spotify && sudo chmod -R a+wr /opt/spotify/Apps || return
     spicetify config current_theme text color_scheme matugen extensions flatBackgrounds.js &&

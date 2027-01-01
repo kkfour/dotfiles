@@ -224,7 +224,7 @@ try {
         Expand-Archive "$Temp\dotfiles.zip" $Temp -Force
         $Repo = Join-Path $Temp 'dotfiles-main'
     }
-    $Themes = Join-Path $Repo 'optional\home\.config\serpantinum\matugen\apps'
+    $Themes = Join-Path $Repo 'assets\serpantinum-apps'
 
     [Console]::OutputEncoding = [Text.Encoding]::UTF8
     Clear-Host
