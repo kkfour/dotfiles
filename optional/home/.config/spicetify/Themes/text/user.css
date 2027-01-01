@@ -44,7 +44,7 @@
     --font-weight: 400; /* 200 : 900 */
     --line-height: 1.2;
 
-    --font-size-lyrics: 48px; /* 1.5em (default) */
+    --font-size-lyrics: 24px; /* 1.5em (default) */
 
     --font-family-header: "asciid";
     --font-size-multiplier-header: 4;
