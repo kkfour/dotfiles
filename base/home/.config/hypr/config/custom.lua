@@ -4,6 +4,7 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("serpantinum screenshot --full --ed
 -- Hyprland
 hl.config({
     general = {
+        border_size = 1,
         gaps_in = 5,
         gaps_out = 5,
         float_gaps = 5,
@@ -16,4 +17,9 @@ hl.config({
             respect_gaps = true,
         },
     },
+    decoration = {
+        rounding = 0,
+    },
 })
+-- Border colours from the wallpaper, written by Serpantinum
+pcall(require, "config/colors")
