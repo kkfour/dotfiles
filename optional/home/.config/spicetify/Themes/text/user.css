@@ -781,6 +781,13 @@ form .main-topBar-searchBar:placeholder-shown {
     white-space: break-spaces;
 }
 
+/* fullscreen view (lyrics, cover, video): Spotify draws a black frame around it */
+.Root__top-container > *,
+.BKBhMtk7_HSsKiFLJtC_,
+.xT1RZwPYcz7B6Ce7d5_5 {
+    outline-color: var(--spice-main) !important;
+}
+
 /* lyrics cinema */
 .Root__lyrics-cinema {
     border: var(--border-width) var(--border-style) transparent;
