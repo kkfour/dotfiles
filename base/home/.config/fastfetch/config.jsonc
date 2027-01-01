@@ -8,7 +8,7 @@
   },
   "logo": {
     "type": "kitty",
-    "source": "~/.config/fastfetch/logo/*",
+    "source": "~/.cache/fastfetch-logo/*",
     "height": 6,
     "preserveAspectRatio": true,
     "padding": {
