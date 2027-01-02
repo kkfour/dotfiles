@@ -3,6 +3,7 @@
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# --- Looks ------------------------------------------------------------------
 # menu: white labels, with the arrow and ticks in the logo's colour (2)
 export GUM_CHOOSE_CURSOR_FOREGROUND=2 GUM_CHOOSE_SELECTED_FOREGROUND=2 \
     GUM_CHOOSE_ITEM_FOREGROUND=15 \
@@ -14,6 +15,7 @@ fail()    { gum style --foreground 1 "$*" >&2; return 1; }
 # ask <line>...: show instructions in a box and wait for Enter
 ask()     { gum style --border normal --border-foreground 5 --padding "0 1" "$@"; read -rp "Press Enter to continue… " _; }
 
+# --- Packages ---------------------------------------------------------------
 from_repos() { sudo pacman -S --needed --noconfirm "$@"; }
 from_aur()   { paru -S --needed --noconfirm "$@"; }
 
@@ -30,6 +32,7 @@ install_paru() {
     return "$status"
 }
 
+# --- Configs ----------------------------------------------------------------
 # copy_configs <folder> [path]...: copy a saved home folder, or just some paths
 # in it, over $HOME. Replaces files that differ, without a backup.
 copy_configs() {
@@ -48,6 +51,7 @@ copy_configs() {
     rm -f "$list"
 }
 
+# --- Start ------------------------------------------------------------------
 start() {
     [[ $EUID -ne 0 ]] || { echo "Do not run this script as root."; exit 1; }
     command -v pacman >/dev/null || { echo "This script needs Arch or an Arch-based distro."; exit 1; }
@@ -62,6 +66,7 @@ start() {
     gum style --foreground 2 "$(<"$REPO/assets/logo.txt")"
 }
 
+# --- Menu -------------------------------------------------------------------
 # run_menu: pick from STEPS and run the choices in order.
 # STEPS entries are "label|function|on" or "label|function|off".
 run_menu() {

@@ -24,6 +24,7 @@ $Colors = @{
     surface_container_high = '1d1d1d'; surface_container_highest = '242424'
 }
 
+# --- Helpers ----------------------------------------------------------------
 function Heading($text) { Write-Host "==> $text" -ForegroundColor DarkYellow }
 function Ask([string[]]$lines) {
     Write-Host ''
@@ -74,6 +75,7 @@ function Write-Theme([string]$template, [string]$path) {
     Save-Text $path $text
 }
 
+# --- Steps ------------------------------------------------------------------
 function Install-Font {
     foreach ($style in 'Regular', 'Bold', 'Italic', 'BoldItalic') {
         Add-Font "IosevkaNerdFont-$style" "$FontUrl/IosevkaNerdFont-$style.ttf"
@@ -159,6 +161,7 @@ $Steps = @(
     @{ Name = 'Upscayl';             On = $false; Run = { Install-App 'Upscayl.Upscayl' } }
 )
 
+# --- Menu -------------------------------------------------------------------
 # Lets you tick entries of $Steps. Returns $false if cancelled.
 function Show-Menu {
     $row = 0
@@ -189,6 +192,7 @@ function Show-Menu {
     }
 }
 
+# --- Main -------------------------------------------------------------------
 $user = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
 if ($user.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "Open a normal PowerShell window, not an administrator one: Spotify and Spicetify don't work as administrator." -ForegroundColor Red
