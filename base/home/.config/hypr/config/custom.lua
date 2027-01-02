@@ -1,7 +1,5 @@
--- Keybinds
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.window.fullscreen())
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("serpantinum screenshot --full --edit"), { locked = true })
--- Hyprland
 hl.config({
     general = {
         border_size = 1,

@@ -5,7 +5,6 @@ function fastfetch --description "fastfetch with its pictures tinted to match th
     set -l color (cat ~/.config/kitty/themes/serpantinum.conf 2>/dev/null | string match -rg '^cursor\s+(#\w+)')
     test -n "$color"; or set color white
 
-    # only redo them when the colour or the pictures change
     set -l now "$color $pictures "(path mtime -- $pictures | string join ' ')
     if test "$now" != "$(cat $cache/.made-from 2>/dev/null)"
         set -l new (mktemp -d)

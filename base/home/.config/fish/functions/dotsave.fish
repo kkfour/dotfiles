@@ -23,7 +23,6 @@ function dotsave --description "Save tracked configs to GitHub; 'dotsave [-o] PA
         return 1
     end
 
-    # start tracking any paths given
     for p in $argv
         set -l full (path resolve -- $p)
         if not test -e "$full"; or not string match -q -- "$home/*" $full
@@ -38,7 +37,6 @@ function dotsave --description "Save tracked configs to GitHub; 'dotsave [-o] PA
         end
     end
 
-    # refresh everything already tracked
     for f in ($git ls-files -z -- base/home optional/home | string split0)
         set -l live $home/(string replace -r '^(base|optional)/home/' '' -- $f)
         if not test -e $live

@@ -63,6 +63,8 @@ spotify_spicetify() {
 
 amd_gpu()  { from_repos rocm-smi-lib; }
 monitors() { copy_configs "$HOME_FILES" .config/hypr/config/monitors.lua; }
+wallpapers() { copy_configs "$HOME_FILES" Pictures/Wallpapers; }
+pfps()       { copy_configs "$HOME_FILES" Pictures/pfps; }
 
 from_flathub() {
     from_repos flatpak &&
@@ -76,19 +78,6 @@ claude_desktop() { install_paru && from_aur claude-desktop; }
 sober()          { from_flathub org.vinegarhq.Sober; }
 upscayl()        { from_flathub org.upscayl.Upscayl; }
 
-# Latest official release; the subshell makes sure the temp folder is removed
-tone3000() (
-    url=$(curl -fsSL https://api.github.com/repos/tone-3000/tone3000-plugin/releases/latest |
-        grep -o 'https://[^"]*linux-x64\.tar\.gz' | head -n1)
-    [[ -n $url ]] || { fail "TONE3000 download not found."; exit; }
-    tmp=$(mktemp -d) || exit
-    trap 'rm -rf "$tmp"' EXIT
-    curl -fL "$url" -o "$tmp/tone3000.tar.gz" && tar -xzf "$tmp/tone3000.tar.gz" -C "$tmp" || exit
-    installer=$(find "$tmp" -name install.sh -print -quit)
-    [[ -n $installer ]] || { fail "TONE3000 installer not found in the download."; exit; }
-    cd "$(dirname "$installer")" && AUTO_INSTALL_DEPS=1 bash ./install.sh
-)
-
 STEPS=(
     "Vesktop|vesktop|off"
     "Zen Browser|zen_browser|off"
@@ -100,7 +89,8 @@ STEPS=(
     "Claude Desktop|claude_desktop|off"
     "Sober|sober|off"
     "Upscayl|upscayl|off"
-    "TONE3000|tone3000|off"
+    "Wallpapers|wallpapers|off"
+    "Profile pictures|pfps|off"
     "My monitor layout (DP-2)|monitors|off"
 )
 

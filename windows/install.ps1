@@ -24,7 +24,6 @@ $Colors = @{
     surface_container_high = '1d1d1d'; surface_container_highest = '242424'
 }
 
-# --- Helpers ----------------------------------------------------------------
 function Heading($text) { Write-Host "==> $text" -ForegroundColor DarkYellow }
 function Ask([string[]]$lines) {
     Write-Host ''
@@ -75,7 +74,6 @@ function Write-Theme([string]$template, [string]$path) {
     Save-Text $path $text
 }
 
-# --- Steps ------------------------------------------------------------------
 function Install-Font {
     foreach ($style in 'Regular', 'Bold', 'Italic', 'BoldItalic') {
         Add-Font "IosevkaNerdFont-$style" "$FontUrl/IosevkaNerdFont-$style.ttf"
@@ -145,16 +143,6 @@ function Install-Spotify {
     if ($LASTEXITCODE -ne 0) { throw 'Spicetify could not theme Spotify' }
 }
 
-function Install-Tone3000 {
-    $release = Invoke-RestMethod 'https://api.github.com/repos/tone-3000/tone3000-plugin/releases/latest' -UseBasicParsing
-    $asset = $release.assets | Where-Object { $_.name -like '*windows-x64.exe' } | Select-Object -First 1
-    if (-not $asset) { throw 'TONE3000 download not found' }
-    $setup = Join-Path $Temp $asset.name
-    Invoke-WebRequest $asset.browser_download_url -OutFile $setup -UseBasicParsing
-    $process = Start-Process $setup -Wait -PassThru
-    if ($process.ExitCode -ne 0) { throw 'The TONE3000 installer did not finish' }
-}
-
 $Steps = @(
     @{ Name = 'Base packages (fastfetch, btop, micro)'; On = $true; Run = {
         Install-App 'Fastfetch-cli.Fastfetch'; Install-App 'aristocratos.btop4win'; Install-App 'zyedidia.micro' } }
@@ -169,10 +157,8 @@ $Steps = @(
     @{ Name = 'Claude Desktop';      On = $false; Run = { Install-App 'Anthropic.Claude' } }
     @{ Name = 'Roblox';              On = $false; Run = { Install-App 'Roblox.Roblox' } }
     @{ Name = 'Upscayl';             On = $false; Run = { Install-App 'Upscayl.Upscayl' } }
-    @{ Name = 'TONE3000';            On = $false; Run = { Install-Tone3000 } }
 )
 
-# --- Menu -------------------------------------------------------------------
 # Lets you tick entries of $Steps. Returns $false if cancelled.
 function Show-Menu {
     $row = 0
@@ -203,7 +189,6 @@ function Show-Menu {
     }
 }
 
-# --- Main -------------------------------------------------------------------
 $user = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
 if ($user.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "Open a normal PowerShell window, not an administrator one: Spotify and Spicetify don't work as administrator." -ForegroundColor Red

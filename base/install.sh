@@ -21,9 +21,21 @@ configs() {
     copy_configs "$REPO/base/home"
 }
 
+# ly replaces the current login manager from the next boot; the old one stays installed
+login_manager() {
+    local state="${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum/version" old
+    from_repos ly && sudo systemctl enable ly@tty1.service || return
+    old=$(readlink /etc/systemd/system/display-manager.service)
+    [[ -z $old ]] || sudo systemctl disable "$(basename "$old")" || return
+    sudo systemctl disable getty@tty1.service || return
+    # Serpantinum updates turn SDDM back on unless its saved choice is off
+    [[ ! -f $state ]] || sed -i 's/^OPT_SDDM=.*/OPT_SDDM="false"/' "$state"
+}
+
 STEPS=(
     "Base packages|packages|on"
     "Configs|configs|on"
+    "Login manager (ly)|login_manager|on"
 )
 
 start
