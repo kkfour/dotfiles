@@ -1,12 +1,5 @@
 # dotfiles
 
-```text
-      ^
-  c •  •)
-   /   |
-~(ˍ,J J
-```
-
 My Hyprland desktop on Arch / CachyOS, built on [Serpantinum](https://github.com/ilyamiro/serpantinum).
 
 ![Desktop](assets/screenshots/desktop.png)
@@ -14,12 +7,19 @@ My Hyprland desktop on Arch / CachyOS, built on [Serpantinum](https://github.com
 
 ## Install
 
+**1. Install Serpantinum**
+
 ```sh
-curl -fsSL https://install.serpantinum.dev | bash &&
+curl -fsSL https://install.serpantinum.dev | bash
+```
+
+**2. Install my dotfiles**
+
+```sh
 curl -fsSL https://raw.githubusercontent.com/kkfour/dotfiles/main/install.sh | bash
 ```
 
-The first line installs Serpantinum, the second my dotfiles. When Serpantinum finishes, choose **exit**, not reboot, or the second line won't run. If you did reboot, run just that line. It's also how you update later, and is safe to repeat. Configs that differ are replaced without a backup.
+Run the second step again whenever you want to update. Configs that differ are replaced without a backup.
 
 The login screen becomes [ly](https://codeberg.org/fairyglade/ly) after a reboot. Untick it in the menu to keep your current one.
 
