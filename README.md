@@ -21,6 +21,8 @@ curl -fsSL https://raw.githubusercontent.com/kkfour/dotfiles/main/install.sh | b
 
 Run the second step again whenever you want to update. Configs that differ are replaced without a backup.
 
+My Serpantinum themes are [on its website](https://serpantinum.dev/presets?sort=popular&author=kkfour).
+
 The login screen becomes [ly](https://codeberg.org/fairyglade/ly) after a reboot. Untick it in the menu to keep your current one.
 
 Extra apps (Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Upscayl) and my wallpapers:
