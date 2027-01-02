@@ -5,18 +5,7 @@ set -u
 # shellcheck source=../lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh" || exit 1
 
-PACKAGES=(
-    hyprland xdg-desktop-portal-hyprland qt6-wayland dconf
-    kitty fish fastfetch btop micro
-    flatpak ttf-iosevka-nerd
-    imagemagick    # tints the fastfetch pictures
-)
-
-packages() {
-    # btop needs this to show AMD graphics cards (0x1002 is AMD's vendor ID)
-    ! grep -qs 0x1002 /sys/class/drm/card*/device/vendor || PACKAGES+=(rocm-smi-lib)
-    from_repos "${PACKAGES[@]}" && install_paru
-}
+packages() { common_packages hyprland xdg-desktop-portal-hyprland qt6-wayland dconf; }
 
 configs() {
     # hyprland.lua loads files that Serpantinum installs

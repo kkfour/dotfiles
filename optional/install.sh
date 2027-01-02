@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Installs extra apps and their themes. Run base/install.sh first.
+# Installs extra apps, and their themes if Serpantinum is there to colour them.
+# Run the base or universal install first.
 set -u
 # shellcheck source=../lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh" || exit 1
@@ -19,7 +20,8 @@ theme_app() {
 }
 
 vesktop() {
-    install_paru && from_aur vesktop-bin && theme_app vesktop
+    install_paru && from_aur vesktop-bin || return
+    ! has_serpantinum || theme_app vesktop
 }
 
 zen_browser() {
@@ -34,6 +36,7 @@ steam_millennium() {
         { fail "Steam not found: turn on [multilib] in /etc/pacman.conf"; return; }
     # no --noconfirm: pacman may ask which graphics driver to use, and its default can be wrong
     sudo pacman -S --needed steam || return
+    has_serpantinum || return 0
     launch steam    # first launch creates Steam's files
     ask "Log in to Steam in the window that just opened."
     quit steam steamwebhelper
@@ -49,7 +52,9 @@ steam_millennium() {
 }
 
 spotify_spicetify() {
-    install_paru && from_aur spotify spicetify-bin || return
+    install_paru && from_aur spotify || return
+    has_serpantinum || return 0
+    from_aur spicetify-bin || return
     launch spotify  # first launch creates Spotify's files
     ask "Log in to Spotify in the window that just opened."
     quit spotify
@@ -87,5 +92,5 @@ STEPS=(
 )
 
 start
-note "Vesktop, Steam and Spotify: turn on their theming in Serpantinum settings afterwards."
+! has_serpantinum || note "Vesktop, Steam and Spotify: turn on their theming in Serpantinum settings afterwards."
 run_menu

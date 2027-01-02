@@ -25,7 +25,17 @@ My Serpantinum themes are [on its website](https://serpantinum.dev/presets?sort=
 
 The login screen becomes [ly](https://codeberg.org/fairyglade/ly) after a reboot. Untick it in the menu to keep your current one.
 
-Extra apps (Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Upscayl) and my wallpapers:
+### Without Hyprland
+
+For KDE Plasma or any other desktop on Arch / CachyOS. Installs only my terminal, fish, fastfetch, btop and micro setup, without any themes. Your desktop and login screen stay as they are:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kkfour/dotfiles/main/install.sh | bash -s universal
+```
+
+### Extra apps
+
+Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Upscayl and my wallpapers. Works after either install, but the apps are only themed with Serpantinum:
 
 ```sh
 bash ~/dotfiles/optional/install.sh

@@ -1,4 +1,4 @@
-# Shared by base/install.sh and optional/install.sh: looks, menu and config copying.
+# Shared by the base, universal and optional installs.
 # shellcheck shell=bash
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -31,6 +31,21 @@ install_paru() {
     rm -rf "$build"
     return "$status"
 }
+
+# what every desktop gets; pass more packages to install them as well
+common_packages() {
+    local packages=(
+        kitty fish fastfetch btop micro
+        flatpak ttf-iosevka-nerd
+        imagemagick    # tints the fastfetch pictures
+    )
+    # btop needs this to show AMD graphics cards (0x1002 is AMD's vendor ID)
+    ! grep -qs 0x1002 /sys/class/drm/card*/device/vendor || packages+=(rocm-smi-lib)
+    from_repos "${packages[@]}" "$@" && install_paru
+}
+
+# app themes get their colours from Serpantinum, so without it they are skipped
+has_serpantinum() { [[ -d $HOME/.local/share/serpantinum/current ]]; }
 
 # --- Configs ----------------------------------------------------------------
 # copy_configs <folder> [path]...: copy a saved home folder, or just some paths
