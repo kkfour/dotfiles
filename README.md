@@ -23,7 +23,7 @@ Run the second step again whenever you want to update. Configs that differ are r
 
 The login screen becomes [ly](https://codeberg.org/fairyglade/ly) after a reboot. Untick it in the menu to keep your current one.
 
-Extra apps (Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Sober, Upscayl), my wallpapers and profile pictures:
+Extra apps (Vesktop, Zen Browser, Steam, Spotify, Obsidian, Blender, Claude Desktop, Upscayl) and my wallpapers:
 
 ```sh
 bash ~/dotfiles/optional/install.sh

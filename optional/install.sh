@@ -61,10 +61,7 @@ spotify_spicetify() {
         spicetify backup apply -n
 }
 
-amd_gpu()  { from_repos rocm-smi-lib; }
-monitors() { copy_configs "$HOME_FILES" .config/hypr/config/monitors.lua; }
 wallpapers() { copy_configs "$HOME_FILES" Pictures/Wallpapers; }
-pfps()       { copy_configs "$HOME_FILES" Pictures/pfps; }
 
 from_flathub() {
     from_repos flatpak &&
@@ -75,7 +72,6 @@ from_flathub() {
 obsidian()       { from_repos obsidian; }
 blender()        { from_repos blender; }
 claude_desktop() { install_paru && from_aur claude-desktop; }
-sober()          { from_flathub org.vinegarhq.Sober; }
 upscayl()        { from_flathub org.upscayl.Upscayl; }
 
 STEPS=(
@@ -83,15 +79,11 @@ STEPS=(
     "Zen Browser|zen_browser|off"
     "Steam & Millennium|steam_millennium|off"
     "Spotify & Spicetify|spotify_spicetify|off"
-    "AMD GPU stats in btop|amd_gpu|off"
     "Obsidian|obsidian|off"
     "Blender|blender|off"
     "Claude Desktop|claude_desktop|off"
-    "Sober|sober|off"
     "Upscayl|upscayl|off"
     "Wallpapers|wallpapers|off"
-    "Profile pictures|pfps|off"
-    "My monitor layout (DP-2)|monitors|off"
 )
 
 start

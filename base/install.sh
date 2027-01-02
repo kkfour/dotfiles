@@ -12,7 +12,11 @@ PACKAGES=(
     imagemagick    # tints the fastfetch pictures
 )
 
-packages() { from_repos "${PACKAGES[@]}" && install_paru; }
+packages() {
+    # btop needs this to show AMD graphics cards (0x1002 is AMD's vendor ID)
+    ! grep -qs 0x1002 /sys/class/drm/card*/device/vendor || PACKAGES+=(rocm-smi-lib)
+    from_repos "${PACKAGES[@]}" && install_paru
+}
 
 configs() {
     # hyprland.lua loads files that Serpantinum installs
